@@ -20,7 +20,7 @@ body{margin:0}
 a{color:#12203c}a:hover{color:#7d5f17}
 img{max-width:100%}
 .kp-movie{max-width:calc(68vh * 16 / 9);margin:0 auto}
-.kp-movie video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#12203c}
+.kp-movie video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#12203c;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 97%,transparent);mask-composite:intersect}
 .kp-movie-ctl{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px 0}
 .kp-movie-ctl button{font:700 15px/1 'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif;min-height:44px;padding:0 20px;border-radius:4px;cursor:pointer}
 #kp-sound{background:#c9a24a;color:#12203c;border:1px solid #c9a24a}
@@ -49,7 +49,7 @@ img{max-width:100%}
 
   <section id="top" aria-label="KP合同会社の紹介動画" style="background: #12203c">
     <div class="kp-movie">
-      <video id="kp-video" src="assets/kp-movie.mp4" poster="assets/kp-movie-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="KP合同会社の紹介動画（30秒）"></video>
+      <video id="kp-video" src="assets/kp-movie.mp4?v=2" poster="assets/kp-movie-poster.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="KP合同会社の紹介動画（30秒）"></video>
       <div class="kp-movie-ctl">
         <button type="button" id="kp-play">一時停止</button>
         <button type="button" id="kp-sound">音を出す</button>
