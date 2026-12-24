@@ -19,6 +19,13 @@ body{margin:0}
 *{box-sizing:border-box}
 a{color:#12203c}a:hover{color:#7d5f17}
 img{max-width:100%}
+.kp-movie{max-width:calc(68vh * 16 / 9);margin:0 auto}
+.kp-movie video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#12203c}
+.kp-movie-ctl{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px 0}
+.kp-movie-ctl button{font:700 15px/1 'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif;min-height:44px;padding:0 20px;border-radius:4px;cursor:pointer}
+#kp-sound{background:#c9a24a;color:#12203c;border:1px solid #c9a24a}
+#kp-play{background:#12203c;color:#fff;border:1px solid #8f9ab3}
+.kp-movie-ctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -40,7 +47,17 @@ img{max-width:100%}
     </div>
   </header>
 
-  <section id="top" style="background: #12203c; color: #ffffff">
+  <section id="top" aria-label="KP合同会社の紹介動画" style="background: #12203c">
+    <div class="kp-movie">
+      <video id="kp-video" src="assets/kp-movie.mp4" poster="assets/kp-movie-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="KP合同会社の紹介動画（30秒）"></video>
+      <div class="kp-movie-ctl">
+        <button type="button" id="kp-play">一時停止</button>
+        <button type="button" id="kp-sound">音を出す</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #12203c; color: #ffffff">
     <div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
       <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
         <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #c9a24a">経営に使える会計</p>
@@ -342,5 +359,21 @@ img{max-width:100%}
   </footer>
 
 </div>
+<script>
+(function(){
+  var v=document.getElementById('kp-video'),s=document.getElementById('kp-sound'),p=document.getElementById('kp-play');
+  function draw(){s.textContent=v.muted?'音を出す':'音を消す';p.textContent=v.paused?'再生':'一時停止';}
+  function play(){var r=v.play();if(r&&r.catch)r.catch(draw);}
+  v.muted=true;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+  s.addEventListener('click',function(){
+    if(v.muted){v.muted=false;v.volume=1;v.currentTime=0;play();}else{v.muted=true;}
+    draw();
+  });
+  p.addEventListener('click',function(){if(v.paused)play();else v.pause();});
+  ['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,draw);});
+  draw();
+})();
+</script>
 </body>
 </html>
